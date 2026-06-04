@@ -30,7 +30,7 @@ class PCD_reader(CIF_Reader):
     def get_id(self):
         return self.get_block("database_code_PCD")
 
-    def get_formula_dict(self):
+    def get_raw_formula_dict(self):
         value = self.get_block("chemical_formula_sum")
         return dict(self._parse_formula(value))
 
@@ -43,7 +43,7 @@ class PCD_reader(CIF_Reader):
     def get_space_group_no(self):
         return self.get_block("space_group_IT_number")
 
-    def get_structure_type(self):
+    def get_raw_structure_type(self):
         return self.get_block("chemical_name_structure_type")
 
     def get_origin_choice(self):
@@ -124,7 +124,7 @@ class PCD_reader(CIF_Reader):
 
                     _site_values[header] = value
                 elif header in self.headers_numeric:
-                    _site_values[header] = float(value)
+                    _site_values[header] = self.get_float(value)
                 else:
                     _site_values[header] = value
 

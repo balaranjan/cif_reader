@@ -37,7 +37,7 @@ class ICSD_reader(CIF_Reader):
     def get_id(self):
         return self.get_block("database_code_ICSD")
 
-    def get_formula_dict(self):
+    def get_raw_formula_dict(self):
         value = self.get_block("chemical_formula_sum")
         return dict(self._parse_formula(value))
 
@@ -54,7 +54,7 @@ class ICSD_reader(CIF_Reader):
             print("ELSE", value)
         return value if value else "NA"
 
-    def get_structure_type(self):
+    def get_raw_structure_type(self):
         return self.get_block("chemical_name_structure_type")
 
     def get_origin_choice(self):

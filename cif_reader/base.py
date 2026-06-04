@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
 from collections import defaultdict
+from .element_data import element_data
+import traceback
 import re
 import os
 
@@ -15,6 +17,7 @@ class CIF_Reader(ABC):
 
         # data
         self.formula_dict = self.get_formula_dict()
+        self.elements = list(self.formula_dict.keys())
         self.id = self.get_id()
         self.formula = self.get_formula()
         Z, num_atoms = self.get_no_of_atoms()
@@ -110,8 +113,21 @@ class CIF_Reader(ABC):
         pass
 
     @abstractmethod
-    def get_formula_dict(self):
+    def get_raw_formula_dict(self):
         pass
+
+    def get_formula_dict(self):
+        raw = self.get_raw_formula_dict()
+        if not raw:
+            return None
+        try:
+            processed = sorted(raw.items(), key=lambda item: element_data[item[0]][2])
+            processed = dict(processed)
+            return processed if processed else None
+        except:
+            print(traceback.format_exc())
+            return raw
+
 
     @abstractmethod
     def get_no_of_atoms(self):
@@ -126,7 +142,15 @@ class CIF_Reader(ABC):
         pass
 
     def get_structure_type(self):
-        pass
+        raw = self.get_raw_structure_type()
+        if not raw:
+            return None
+
+        processed = str(raw).strip().replace('~', '')
+        return processed if processed else None
+
+    def get_raw_structure_type(self):
+        return None
 
     @abstractmethod
     def get_origin_choice(self):
